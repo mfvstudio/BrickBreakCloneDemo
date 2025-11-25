@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3 uid="uid://cc742of7ehpej"]
+
+[ext_resource type="Script" uid="uid://wx32sohgny46" path="res://src/MainMenu.cs" id="1_l6cm7"]
+
+[node name="MainMenu" type="Node2D"]
+position = Vector2(1, 0)
+script = ExtResource("1_l6cm7")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 717.0
+offset_top = 302.0
+offset_right = 1267.0
+offset_bottom = 390.0
+theme_override_font_sizes/font_size = 64
+text = "MFV's Brick Break"
+
+[node name="Buttons" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 724.0
+offset_right = 157.0
+offset_bottom = 825.0
+scale = Vector2(3, 3)
+
+[node name="LevelButton" type="Button" parent="Control/Buttons"]
+layout_mode = 2
+text = "Select Level
+"
+
+[node name="Options" type="Button" parent="Control/Buttons"]
+layout_mode = 2
+text = "Options
+"
+
+[node name="ExitButton" type="Button" parent="Control/Buttons"]
+layout_mode = 2
+text = "Exit"
+
+[connection signal="button_down" from="Control/Buttons/LevelButton" to="." method="OnLevelButtonPressed"]
+[connection signal="button_down" from="Control/Buttons/ExitButton" to="." method="OnExitButtonPressed"]

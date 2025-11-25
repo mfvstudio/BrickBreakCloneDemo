@@ -1,0 +1,198 @@
+[gd_scene load_steps=12 format=3 uid="uid://cdg483atrh0nm"]
+
+[ext_resource type="PackedScene" uid="uid://bfw453td1e5dq" path="res://scenes/paddle.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://ghksodjntw1b" path="res://src/Main.cs" id="1_tbgi4"]
+[ext_resource type="Script" uid="uid://j7s18muffyx5" path="res://src/BlockHandler.cs" id="3_tbgi4"]
+[ext_resource type="Script" uid="uid://c4864osrrjnos" path="res://src/UI.cs" id="5_tefeu"]
+[ext_resource type="Texture2D" uid="uid://w1023ppfdq32" path="res://assets/sprites/UI/life_full.png" id="6_o6xl0"]
+[ext_resource type="Script" uid="uid://c5p405bcxt5j5" path="res://src/BallDespawn.cs" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://dr5bon2g13hje" path="res://src/SoundManager.cs" id="8_tipki"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(85, 1081)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(82.5, 1079.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(1931, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
+size = Vector2(1919, 34.5)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_tbgi4")
+
+[node name="Paddle" parent="." instance=ExtResource("1_o5qli")]
+position = Vector2(913, 1035)
+scale = Vector2(5, 5)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+
+[node name="LeftWall" type="CollisionShape2D" parent="WallLeft"]
+position = Vector2(-43, 541.5)
+shape = SubResource("RectangleShape2D_0wfyh")
+debug_color = Color(0.847059, 1, 0, 0.419608)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+
+[node name="RightWall" type="CollisionShape2D" parent="WallRight"]
+position = Vector2(1963, 540.25)
+shape = SubResource("RectangleShape2D_sugp2")
+debug_color = Color(0.854451, 0.364589, 0.137499, 0.42)
+
+[node name="WallTop" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="WallTop"]
+position = Vector2(962, -25)
+shape = SubResource("RectangleShape2D_jyhfs")
+debug_color = Color(0.341069, 0.485793, 1, 0.42)
+
+[node name="BlockHandler" type="Node2D" parent="."]
+position = Vector2(39, 212)
+script = ExtResource("3_tbgi4")
+
+[node name="UI" type="Control" parent="."]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 852.0
+offset_top = 29.0
+offset_right = 892.0
+offset_bottom = 69.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("5_tefeu")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI"]
+layout_mode = 0
+offset_left = -794.0
+offset_top = -7.0
+offset_right = -754.0
+offset_bottom = 33.0
+scale = Vector2(3, 3)
+alignment = 1
+
+[node name="Life1" type="TextureRect" parent="UI/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("6_o6xl0")
+stretch_mode = 4
+
+[node name="Life2" type="TextureRect" parent="UI/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("6_o6xl0")
+stretch_mode = 4
+
+[node name="Life3" type="TextureRect" parent="UI/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("6_o6xl0")
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 0
+offset_left = -33.0
+offset_top = 397.0
+offset_right = 71.0
+offset_bottom = 525.0
+scale = Vector2(2, 2)
+
+[node name="Label" type="Label" parent="UI/VBoxContainer"]
+layout_mode = 2
+text = "PAUSED"
+
+[node name="OptionsButton" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+text = "OPTIONS"
+
+[node name="MainMenuButton" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="ExitGameButton" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+text = "EXIT GAME"
+
+[node name="OptionsContainer" type="VBoxContainer" parent="UI/VBoxContainer"]
+layout_mode = 2
+
+[node name="OptionsLabel" type="Label" parent="UI/VBoxContainer/OptionsContainer"]
+layout_mode = 2
+text = "Adjust Volume"
+
+[node name="HSlider" type="HSlider" parent="UI/VBoxContainer/OptionsContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+
+[node name="BackButton" type="Button" parent="UI/VBoxContainer/OptionsContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="StartTimerLabel" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 2.867
+anchor_bottom = 1.902
+offset_left = -64.0
+offset_top = 730.0
+offset_right = 84.32
+offset_bottom = 828.92
+theme_override_font_sizes/font_size = 128
+text = "3"
+horizontal_alignment = 1
+
+[node name="GameResultContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.527
+anchor_right = -1.527
+offset_left = -39.92
+offset_top = 5.0
+offset_right = 317.08
+offset_bottom = 380.0
+
+[node name="GameResultLabel" type="Label" parent="UI/GameResultContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 128
+text = "Test"
+horizontal_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="UI/GameResultContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Main Menu"
+
+[node name="RetryButton" type="Button" parent="UI/GameResultContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Retry"
+
+[node name="BallDespawn" type="Area2D" parent="."]
+position = Vector2(4, 4)
+script = ExtResource("6_tefeu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BallDespawn"]
+position = Vector2(960.5, 1097.75)
+shape = SubResource("RectangleShape2D_tbgi4")
+debug_color = Color(0.829939, 0.393573, 0, 0.42)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("8_tipki")
+
+[node name="StartTimer" type="Timer" parent="."]
+
+[connection signal="button_down" from="UI/VBoxContainer/OptionsButton" to="UI" method="OnOptionsButtonPressed"]
+[connection signal="button_down" from="UI/VBoxContainer/MainMenuButton" to="UI" method="OnMainMenuButtonPressed"]
+[connection signal="button_down" from="UI/VBoxContainer/ExitGameButton" to="UI" method="OnExitButtonPressed"]
+[connection signal="drag_ended" from="UI/VBoxContainer/OptionsContainer/HSlider" to="UI" method="OnSoundSliderChanged"]
+[connection signal="button_down" from="UI/VBoxContainer/OptionsContainer/BackButton" to="UI" method="OnBackButtonPressed"]
+[connection signal="button_down" from="UI/GameResultContainer/MainMenuButton" to="UI" method="OnMainMenuButtonPressed"]
+[connection signal="button_down" from="UI/GameResultContainer/RetryButton" to="UI" method="OnRetryButtonPressed"]
+[connection signal="body_entered" from="BallDespawn" to="BallDespawn" method="OnBodyEntered"]
+[connection signal="timeout" from="StartTimer" to="." method="OnStartTimeout"]

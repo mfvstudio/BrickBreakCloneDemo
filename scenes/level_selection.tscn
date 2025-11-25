@@ -1,0 +1,79 @@
+[gd_scene load_steps=5 format=3 uid="uid://cpcmqhc4ytpx8"]
+
+[ext_resource type="Script" uid="uid://cxwh6nt14ppvu" path="res://src/LevelSelection.cs" id="1_gswpo"]
+[ext_resource type="Texture2D" uid="uid://bayc2jft5oox1" path="res://assets/levels/levelImages/levelOne.png" id="1_u1g2d"]
+[ext_resource type="Texture2D" uid="uid://b1dnc1yrdclmb" path="res://assets/levels/levelImages/levelTwo.png" id="3_tuscg"]
+[ext_resource type="Texture2D" uid="uid://gmvri78kf37g" path="res://assets/levels/levelImages/levelThree.png" id="4_42rqe"]
+
+[node name="LevelSelection" type="Node2D"]
+script = ExtResource("1_gswpo")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GridContainer" type="GridContainer" parent="Control"]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 209.0
+offset_right = 339.0
+offset_bottom = 362.0
+theme_override_constants/h_separation = 25
+columns = 3
+
+[node name="LevelOne" type="VBoxContainer" parent="Control/GridContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/GridContainer/LevelOne"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level One"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Control/GridContainer/LevelOne"]
+layout_mode = 2
+texture = ExtResource("1_u1g2d")
+
+[node name="Button" type="Button" parent="Control/GridContainer/LevelOne"]
+layout_mode = 2
+text = "Select"
+
+[node name="LevelTwo" type="VBoxContainer" parent="Control/GridContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/GridContainer/LevelTwo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level Two"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Control/GridContainer/LevelTwo"]
+layout_mode = 2
+texture = ExtResource("3_tuscg")
+
+[node name="Button" type="Button" parent="Control/GridContainer/LevelTwo"]
+layout_mode = 2
+text = "Select"
+
+[node name="LevelThree" type="VBoxContainer" parent="Control/GridContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/GridContainer/LevelThree"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level Three"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Control/GridContainer/LevelThree"]
+layout_mode = 2
+texture = ExtResource("4_42rqe")
+
+[node name="Button" type="Button" parent="Control/GridContainer/LevelThree"]
+layout_mode = 2
+text = "Select"
+
+[connection signal="button_down" from="Control/GridContainer/LevelOne/Button" to="." method="OnLevelOneSelected"]
+[connection signal="button_down" from="Control/GridContainer/LevelTwo/Button" to="." method="OnLevelTwoSelected"]
+[connection signal="button_down" from="Control/GridContainer/LevelThree/Button" to="." method="OnLevelThreeSelected"]

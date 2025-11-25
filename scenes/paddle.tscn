@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bfw453td1e5dq"]
+
+[ext_resource type="Texture2D" uid="uid://bcg4vqgeuicek" path="res://assets/sprites/paddle.png" id="1_3xiby"]
+[ext_resource type="Script" uid="uid://b5bkrs1kedvvd" path="res://src/PlayerController.cs" id="1_y7wee"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xiby"]
+size = Vector2(24, 3)
+
+[node name="Paddle" type="CharacterBody2D"]
+script = ExtResource("1_y7wee")
+Speed = 600.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3xiby")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_3xiby")
+debug_color = Color(0.772549, 0.894118, 0, 0.419608)
