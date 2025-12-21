@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://gmvri78kf37g" path="res://assets/levels/levelImages/levelThree.png" id="4_42rqe"]
 
 [node name="LevelSelection" type="Node2D"]
+process_mode = 3
 script = ExtResource("1_gswpo")
 
 [node name="Control" type="Control" parent="."]
